@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backlink Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="brand-icon">🔗</span>
+      <span>Backlink Dashboard</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="tab-btn" data-tab="links">Links</button>
+      <button class="tab-btn" data-tab="sites">Sites</button>
+      <button class="tab-btn" data-tab="submissions">Submissions</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="tab-dashboard" class="tab-content active">
+      <div class="page-header">
+        <h2>Dashboard</h2>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="createDailySubmissions()">Create Daily Queue</button>
+          <button class="btn btn-success" onclick="triggerSubmit()">Submit Now</button>
+          <button class="btn btn-secondary" onclick="loadDashboard()">Refresh</button>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="chart-section">
+        <h3>Last 7 Days</h3>
+        <div class="chart-bars" id="chartBars"></div>
+      </div>
+    </div>
+
+    <div id="tab-links" class="tab-content">
+      <div class="page-header">
+        <h2>Links</h2>
+        <div class="header-actions">
+          <select id="linkFilter" onchange="loadLinks()">
+            <option value="">All Categories</option>
+            <option value="link">Link</option>
+            <option value="image">Image</option>
+            <option value="video">Video</option>
+          </select>
+          <button class="btn btn-primary" onclick="showLinkModal()">+ Add Link</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>URL</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Source</th>
+              <th>Notes</th>
+              <th>Added</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="linksBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-sites" class="tab-content">
+      <div class="page-header">
+        <h2>Backlink Sites</h2>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="showSiteModal()">+ Add Site</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Site URL</th>
+              <th>Submit URL</th>
+              <th>Category</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sitesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-submissions" class="tab-content">
+      <div class="page-header">
+        <h2>Submissions</h2>
+        <div class="header-actions">
+          <input type="date" id="subDateFilter" onchange="loadSubmissions()">
+          <select id="subStatusFilter" onchange="loadSubmissions()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="submitted">Submitted</option>
+            <option value="failed">Failed</option>
+            <option value="error">Error</option>
+          </select>
+          <button class="btn btn-secondary" onclick="loadSubmissions()">Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Link</th>
+              <th>Site</th>
+              <th>Status</th>
+              <th>Error</th>
+              <th>Submitted At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="submissionsBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="subPagination"></div>
+    </div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
